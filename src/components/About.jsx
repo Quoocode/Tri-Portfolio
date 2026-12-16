@@ -80,7 +80,7 @@ export default function About({ onImageClick }) {
           <div className="frame yellow hero__wide">
             <FrameImage
               src="images/hero-wide.jpeg"
-              alt="Võ Nguyễn Minh Tri lying on a football pitch"
+              alt="lying down and thinking about you"
               onImageClick={onImageClick}
             />
           </div>
