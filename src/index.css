@@ -2327,3 +2327,18 @@ html.lenis, html.lenis body {
 .dark-switch[aria-checked='true'] .rgb-switch__track::after {
   background: #121216;
 }
+
+/* Banana mouse cursor. The two numbers are the click point: the banana's tip. */
+*,
+*::before,
+*::after {
+  cursor: url('/banana.svg') 3 3, auto !important;
+}
+
+/* Peeled banana while the mouse button is down (class set in main.jsx) */
+.peeled,
+.peeled *,
+.peeled *::before,
+.peeled *::after {
+  cursor: url('/banana-open.svg') 3 3, auto !important;
+}
