@@ -12,7 +12,7 @@ export default function Resume({ onImageClick }) {
       <div className="wrap">
         <p className="kicker reveal"><span className="idx">01</span>my resume</p>
         <h2 className="title reveal">Education<span className="sub">&amp; achievements</span></h2>
-        <p className="lead reveal">Mostly a math kid who kept saying yes to things outside the syllabus.</p>
+        <p className="lead reveal">Mostly a math kid who kept saying yes to fun things.</p>
 
         {/* proudest callout */}
         <div className="board callout reveal">
@@ -32,6 +32,11 @@ export default function Resume({ onImageClick }) {
 
         {/* achievement bullets */}
         <ul className="bullets reveal">
+          <li>
+            <b>VNUHCM - University of Science (HCMUS)</b>, Honors Bachelor's Program in
+            Mathematics and Computer Science, Class of K26 <span className="yr">2026–present</span>
+          </li>
+
           <li>
             <b>VNUHCM - High School for the Gifted (PTNK)</b>, Interdisciplinary
             Mathematics track <span className="yr">2023–26</span>

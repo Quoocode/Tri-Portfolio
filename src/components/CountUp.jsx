@@ -58,7 +58,10 @@ export default function CountUp({ target, suffix }) {
 
   return (
     <b ref={ref}>
-      {count.toFixed(dec)}
+      {count.toLocaleString('en-US', {
+        minimumFractionDigits: dec,
+        maximumFractionDigits: dec
+      })}
       <small style={{ fontSize: '.5em' }}>{suffix}</small>
     </b>
   );

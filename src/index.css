@@ -1137,10 +1137,14 @@ html:not(.js) .reveal-stagger > * {
   font-size: clamp(1.5rem, 1rem + 2vw, 2.6rem);
   letter-spacing: -.01em;
   animation: marq 22s linear infinite;
-  padding-right: 2rem;
 }
 
+/* Fixed-width box so every emote gets the same gap on both sides */
 .marq__t span {
+  display: inline-block;
+  width: 1.4em;
+  margin-inline: .25em;
+  text-align: center;
   color: var(--lime);
 }
 
@@ -1154,6 +1158,48 @@ html:not(.js) .reveal-stagger > * {
   .marq__t {
     animation: none;
   }
+}
+
+/* RGB LED mode, switched by the button in the nav */
+.rgb-on .marq__t b {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #ffee00, #34ff6a, #00e5ff, #4d6bff, #d94dff, #ff2d55);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .35));
+  animation: rgb-run 3s linear infinite;
+}
+
+.rgb-on .marq__t span {
+  animation: rgb-hue 3s linear infinite;
+}
+
+@keyframes rgb-run {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes rgb-hue {
+  0%, 100% { color: #ff2d55; }
+  20% { color: #ffee00; }
+  40% { color: #34ff6a; }
+  60% { color: #00e5ff; }
+  80% { color: #d94dff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rgb-on .marq__t b,
+  .rgb-on .marq__t span {
+    animation: none;
+  }
+}
+
+.nav__left {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
 }
 
 /* Highlight SVG underline animation */
@@ -1792,213 +1838,13 @@ html.lenis, html.lenis body {
   font-weight: 600;
 }
 
-.tiktok-switch-btn {
-  border: 3px solid var(--ink);
-  border-radius: 999px;
-  background: var(--lime);
-  color: var(--ink);
-  font-family: var(--ui);
-  font-weight: 800;
-  font-size: .74rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  padding: .55rem .95rem;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: 4px 5px 0 rgba(26, 26, 31, .16);
-  transition: transform .2s var(--bounce), background .2s, color .2s;
-}
-
-.tiktok-switch-btn:hover {
-  background: var(--pink);
-  color: #fff;
-  transform: translateY(-2px);
-}
-
 .tiktok-proof .tiktok-stats {
   margin-top: 1rem;
-}
-
-.data-map {
-  margin-top: .8rem;
-}
-
-.data-map__copy h3 {
-  font-family: var(--disp);
-  font-weight: 900;
-  text-transform: uppercase;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  line-height: 1;
-  margin: 0;
-}
-
-.data-map__copy p {
-  margin: .5rem 0 1rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.data-map__chart-shell {
-  position: relative;
-}
-
-.data-map__svg-wrap {
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  background:
-    radial-gradient(rgba(26, 26, 31, .055) 1px, transparent 1px),
-    #fff;
-  background-size: 18px 18px;
-  padding: .8rem;
-  overflow: hidden;
-}
-
-.data-map__svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.data-map__grid {
-  stroke: rgba(26, 26, 31, .12);
-  stroke-width: 1.5;
-  stroke-dasharray: 4 10;
-}
-
-.data-map__axis {
-  stroke: var(--ink);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.data-map__line {
-  fill: none;
-  stroke: var(--purple);
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  filter: drop-shadow(4px 5px 0 rgba(26, 26, 31, .12));
-}
-
-.data-map__bar {
-  fill: var(--lime);
-  stroke: var(--ink);
-  stroke-width: 1.5;
-  opacity: .92;
-}
-
-.data-map__point,
-.data-map__bubble {
-  fill: var(--pink);
-  stroke: var(--ink);
-  stroke-width: 3;
-  opacity: .92;
-}
-
-.data-map__point--active {
-  fill: #ff82b8;
-  stroke-width: 4;
-}
-
-.data-map__hover-line {
-  stroke: rgba(26, 26, 31, .26);
-  stroke-width: 2;
-  stroke-dasharray: 6 8;
-}
-
-.data-map__label {
-  font-family: var(--mark);
-  fill: var(--violet);
-  font-size: 22px;
-}
-
-.data-map__tick-line {
-  stroke: var(--ink);
-  stroke-width: 2;
-}
-
-.data-map__tick-label {
-  font-family: var(--ui);
-  fill: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.data-map__tooltip {
-  position: absolute;
-  z-index: 20;
-  min-width: 220px;
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  background: #fff;
-  box-shadow: 7px 8px 0 rgba(26, 26, 31, .16);
-  padding: .7rem .8rem;
-  pointer-events: none;
-}
-
-.data-map__tooltip-date {
-  font-family: var(--disp);
-  font-size: .95rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: .55rem;
-}
-
-.data-map__tooltip-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .45rem .75rem;
-}
-
-.data-map__tooltip-grid div:last-child {
-  grid-column: 1 / -1;
-}
-
-.data-map__tooltip-grid span {
-  display: block;
-  font-size: .68rem;
-  font-weight: 800;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.data-map__tooltip-grid b {
-  display: block;
-  margin-top: .1rem;
-  font-size: .95rem;
-  line-height: 1.1;
-  color: var(--purple);
-  font-family: var(--disp);
-  font-weight: 900;
-}
-
-@media (max-width: 900px) {
-  .data-map__tick-label {
-    font-size: 11px;
-  }
-
-  .data-map__tooltip {
-    min-width: 200px;
-  }
 }
 
 @media (max-width: 680px) {
   .tiktok-proof__head {
     flex-direction: column;
-  }
-
-  .tiktok-switch-btn {
-    align-self: flex-start;
-  }
-
-  .data-map__tooltip {
-    display: none;
-  }
-
-  .data-map__tick-label {
-    font-size: 10px;
   }
 }
 
@@ -2324,4 +2170,160 @@ html.lenis, html.lenis body {
   line-height: 1.25;
   font-size: clamp(1.2rem, 2vw, 1.65rem);
   color: var(--yellow);
+}
+/* ===================== DARK THEME ===================== */
+/* Keep this block last so it overrides the light styles above */
+.dark {
+  --ink: #F3F2F7;
+  --bg: #121216;
+  --bg2: #1A1A21;
+  --muted: #A9A8B3;
+  --surface: #202028;
+  --rmit: #9DB4FF;
+  --violet: #B79BFF;
+  color-scheme: dark;
+}
+
+.dark body {
+  background-image: radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1px);
+}
+
+.dark ::selection {
+  color: #1A1A1F;
+}
+
+.dark .nav {
+  background: rgba(18, 18, 22, .92);
+}
+
+.dark .frame,
+.dark .frame img,
+.dark .pill,
+.dark .fact,
+.dark .board,
+.dark .tiktok-proof,
+.dark .comment-card,
+.dark .comment-card__media,
+.dark .comment-card:hover,
+.dark .fact:hover,
+.dark .tiktok-band,
+.dark .community-band {
+  background: var(--surface);
+}
+
+.dark .tiktok-band,
+.dark .community-band {
+  background: var(--bg);
+}
+
+.dark .lead,
+.dark .cline span,
+.dark .fact p {
+  color: #CBCAD4;
+}
+
+/* Blocks that are dark in both themes */
+.dark .foot,
+.dark .tiktok-cta {
+  background: #08080A;
+  color: #fff;
+}
+
+/* Small dark chips become light chips, so their text turns dark */
+.dark .proj h3 .v,
+.dark .ext-badge,
+.dark .comment-card__arrow {
+  background: var(--ink);
+  color: #1A1A1F;
+}
+
+/* Bright drum pads keep dark text */
+.dark .pad:not(.p5) {
+  color: #1A1A1F;
+}
+
+.dark .tiktok-img-note,
+.dark .community-note {
+  filter: none;
+}
+
+/* The scrolling banner flips to white in dark mode */
+.dark .marq {
+  background: #fff;
+  color: #1A1A1F;
+}
+
+.dark:not(.rgb-on) .marq__t span {
+  color: var(--purple);
+}
+
+.dark.rgb-on .marq__t b {
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, .55));
+}
+
+/* Comment screenshots are black on white: flip them to light on dark.
+   invert(.875) turns white into #202020, so the card uses the same color. */
+.dark .comment-card,
+.dark .comment-card:hover,
+.dark .comment-card__media {
+  background: #202020;
+}
+
+.dark .comment-card__media img {
+  filter: invert(.875) hue-rotate(180deg);
+}
+
+/* Sliding on/off switch for RGB mode */
+.rgb-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--ui);
+  font-weight: 700;
+  font-size: .72rem;
+  cursor: pointer;
+}
+
+.rgb-switch__track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: #8d8c96;
+  transition: background .2s;
+}
+
+/* the sliding knob */
+.rgb-switch__track::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .35);
+  transition: transform .2s;
+}
+
+.rgb-switch[aria-checked='true'] .rgb-switch__track {
+  background: linear-gradient(90deg, #ff2d55, #ff9500, #34c759, #00b8ff, #b44dff);
+}
+
+.rgb-switch[aria-checked='true'] .rgb-switch__track::after {
+  transform: translateX(18px);
+}
+
+/* Black and white for the theme switch */
+.dark-switch[aria-checked='true'] .rgb-switch__track {
+  background: #fff;
+}
+
+.dark-switch[aria-checked='true'] .rgb-switch__track::after {
+  background: #121216;
 }

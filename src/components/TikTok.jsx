@@ -1,7 +1,5 @@
-import { useState } from 'react';
 import CountUp from './CountUp';
 import useTikTokStats from './useTikTokStats';
-import TikTokDataMap from './TikTokDataMap';
 
 const TIKTOK_ITEMS = [
   {
@@ -55,7 +53,6 @@ const TIKTOK_ITEMS = [
 ];
 
 export default function TikTok() {
-  const [showDataMap, setShowDataMap] = useState(false);
   const live = useTikTokStats();
 
   const handleLinkClick = (url) => {
@@ -83,51 +80,28 @@ export default function TikTok() {
         <div className="tiktok-proof reveal">
           <div className="tiktok-proof__head">
             <div>
-              <h3>
-                {showDataMap ? 'the data behind the growth' : 'the headline numbers'}
-              </h3>
+              <h3>the headline numbers</h3>
 
-              <p>
-                {showDataMap
-                  ? 'A handmade map built from the TikTok overview data.'
-                  : 'The fast-read version of the channel.'}
-              </p>
+              <p>Real-time statistics (1-hour delay)</p>
             </div>
-
-            <button
-              type="button"
-              className="tiktok-switch-btn"
-              onClick={() => setShowDataMap((prev) => !prev)}
-            >
-              {showDataMap ? '← back to stats' : 'view data map →'}
-            </button>
           </div>
 
-          {showDataMap ? (
-            <TikTokDataMap />
-          ) : (
-            <div className="tiktok-stats" data-countgroup="true">
-              <div className="tstat">
-                <CountUp {...live.views} />
-                <span className="lbl">video views</span>
-              </div>
-
-              <div className="tstat">
-                <CountUp {...live.followers} />
-                <span className="lbl">followers</span>
-              </div>
-
-              <div className="tstat">
-                <CountUp {...live.likes} />
-                <span className="lbl">likes</span>
-              </div>
-
-              <div className="tstat">
-                <CountUp target={20} suffix="K+" />
-                <span className="lbl">hrs watched</span>
-              </div>
+          <div className="tiktok-stats" data-countgroup="true">
+            <div className="tstat">
+              <CountUp target={live.views} />
+              <span className="lbl">video views</span>
             </div>
-          )}
+
+            <div className="tstat">
+              <CountUp target={live.followers} />
+              <span className="lbl">followers</span>
+            </div>
+
+            <div className="tstat">
+              <CountUp target={live.likes} />
+              <span className="lbl">likes</span>
+            </div>
+          </div>
         </div>
 
         <div className="tiktok-frames tiktok-frames--six reveal-stagger reveal">

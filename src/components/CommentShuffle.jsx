@@ -4,12 +4,16 @@ import { COMMENTS } from '../data/comment.js';
 const COMMENT_COUNT = 6;
 
 function pickRandomComments() {
-  if (!COMMENTS.length) return [];
+  // Partial Fisher-Yates shuffle: each comment can be picked only once.
+  const pool = [...COMMENTS];
+  const count = Math.min(COMMENT_COUNT, pool.length);
 
-  return Array.from({ length: COMMENT_COUNT }, () => {
-    const randomIndex = Math.floor(Math.random() * COMMENTS.length);
-    return COMMENTS[randomIndex];
-  });
+  for (let i = 0; i < count; i += 1) {
+    const j = i + Math.floor(Math.random() * (pool.length - i));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+
+  return pool.slice(0, count);
 }
 
 export default function CommentShuffle() {
@@ -42,11 +46,11 @@ export default function CommentShuffle() {
       </div>
 
       <div className="comment-list">
-        {visibleComments.map((comment, index) => (
+        {visibleComments.map((comment) => (
           <button
             type="button"
             className="comment-card"
-            key={`${comment.id}-${index}`}
+            key={comment.id}
             onClick={() => handleCommentClick(comment.videoUrl)}
           >
             <div className="comment-card__media">
