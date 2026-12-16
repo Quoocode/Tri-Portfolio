@@ -20,7 +20,7 @@ export default function Resume({ onImageClick }) {
           <p>
             An IELTS <b>8.0</b>—but the road there wasn't a standard and linear climb.
             After hitting 7.0 in grade 10, I completely walked away from IELTS, leaving
-            my English untouched until grade 12 demanded a retake for RMIT. With zero
+            my English untouched until grade 12 demanded a retake for fun. With zero
             practice in between, I locked in for an intense, two-week sprint to secure a
             7.5, then immediately pushed the system further to cross the 8.0 finish line.
             I treated the exam like a systems problem, not a vocab grind: hunting down my

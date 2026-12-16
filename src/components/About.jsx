@@ -1,9 +1,6 @@
-import { useState } from 'react';
 import FrameImage from './FrameImage';
 
 export default function About({ onImageClick }) {
-  const [isPlayingVideo, setIsPlayingVideo] = useState(false);
-
   return (
     <section className="band hello" id="about">
       {/* Blue decorative blob */}
@@ -26,97 +23,66 @@ export default function About({ onImageClick }) {
           <span className="idx">00</span>about me
         </p>
 
-        <div className="hello__row reveal">
-          <span className="pill">
-            <span className="live"></span>@anhlontrivo
-          </span>
-          <span className="pill">PTNK · Saigon · '08</span>
-        </div>
+        <div className="hero">
+          <div>
+            <div className="hello__row reveal">
+              <a className="pill" href="https://www.facebook.com/anhlontrivo" target="_blank" rel="noopener noreferrer">
+                <span className="live"></span>@anhlontrivo
+              </a>
+              <a className="pill" href="https://www.facebook.com/HSGVNUHCM" target="_blank" rel="noopener noreferrer">
+                <span className="live live--red"></span>PTNK 26'
+              </a>
+              <a className="pill" href="https://www.facebook.com/VNUHCM.US" target="_blank" rel="noopener noreferrer">
+                <span className="live live--blue"></span>HCMUS K26
+              </a>
+            </div>
 
-        <h1 className="reveal">
-          Hi, I'm{' '}
-          <span className="highlight name-rmit">
-            Minh&nbsp;Tri
-            <svg className="underline-svg" viewBox="0 0 100 10" preserveAspectRatio="none">
-              <path d="M0,8 C30,3 70,2 100,5" />
-            </svg>
-          </span>
-        </h1>
+            <h1 className="reveal">
+              Hi, I'm{' '}
+              <span className="highlight name-rmit">
+                Minh&nbsp;Tri
+                <svg className="underline-svg" viewBox="0 0 100 10" preserveAspectRatio="none">
+                  <path d="M0,8 C30,3 70,2 100,5" />
+                </svg>
+              </span>
+            </h1>
 
-        <p className="hello__tag about-hero-copy reveal">
-          I am <strong>THE</strong> limit breaker who refuses to be defined by a single path.
-          Inside the classroom, I dive deep into the logical world of mathematics. Outside
-          of it, I lead charity concerts, direct short films, run media clubs, etc. My real
-          passion lies where these two worlds meet: using creative storytelling to make
-          knowledge free and open to everyone. I love taking dry, complicated topics—things
-          most people quickly swipe past—and turning them into exciting, long-form academic
-          entertainment. For me, bridging the gap between academic and non-academic worlds
-          isn't just a hobby; it’s my way of breaking educational barriers and helping my
-          community grow.
-        </p>
-
-        {/* Intro video frame */}
-        <div className="video reveal">
-          <div
-            className="frame video-frame"
-            style={{
-              position: 'relative',
-              overflow: 'hidden'
-            }}
-          >
-            {isPlayingVideo ? (
-              <iframe
-                src="https://www.youtube-nocookie.com/embed/pKaHzYJs8IQ?autoplay=1&rel=0&playsinline=1"
-                title="Intro video"
-                frameBorder="0"
-                allow="autoplay; encrypted-media; picture-in-picture; web-share"
-                allowFullScreen
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  border: 0,
-                  zIndex: 2,
-                  background: '#111'
-                }}
-              ></iframe>
-            ) : (
-              <>
-                <div className="vph"></div>
-                <img
-                  src="images/intro-cover.webp"
-                  alt="Intro video preview"
-                  loading="lazy"
-                  onError={(e) => e.target.remove()}
-                  style={{
-                    position: 'absolute',
-                    inset: 0,
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    zIndex: 1
-                  }}
-                />
-              </>
-            )}
+            <p className="hello__tag about-hero-copy reveal">
+              I am <strong>THE</strong> limit breaker who refuses to be defined by a single path.
+              Inside the classroom, I dive deep into the logical world of mathematics. Outside
+              of it, I lead charity concerts, direct short films, run media clubs, etc. My real
+              passion lies where these two worlds meet: using creative storytelling to make
+              knowledge free and open to everyone. I love taking dry, complicated topics—things
+              most people quickly swipe past—and turning them into exciting, long-form academic
+              entertainment. For me, bridging the gap between academic and non-academic worlds
+              isn't just a hobby; it’s my way of breaking educational barriers and helping my
+              community grow.
+            </p>
           </div>
 
-          {!isPlayingVideo && (
-            <button
-              className="play"
-              aria-label="Play intro video"
-              onClick={() => setIsPlayingVideo(true)}
-            ></button>
-          )}
+          <div className="frame blue r2 hero__photo reveal">
+            <FrameImage
+              src="images/hero-portrait.jpeg"
+              alt="Võ Nguyễn Minh Tri"
+              onImageClick={onImageClick}
+            />
+          </div>
+        </div>
 
-          <div className="video__note">
-            <span className="anno purple">
-              my introduction video!{' '}
-              <svg className="arrow flip" viewBox="0 0 40 40" aria-hidden="true">
-                <path d="M34 6 C 20 8, 8 16, 10 32 M10 32 L 4 24 M10 32 L 18 28" />
-              </svg>
-            </span>
+        {/* Cut-out figure sitting on the top edge of the wide photo */}
+        <div className="hero__stage reveal">
+          <img
+            className="hero__sitter"
+            src="images/hero-sit-cut.webp"
+            alt=""
+            draggable="false"
+          />
+          <div className="frame yellow hero__wide">
+            <FrameImage
+              src="images/hero-wide.jpeg"
+              alt="Võ Nguyễn Minh Tri lying on a football pitch"
+              onImageClick={onImageClick}
+            />
           </div>
         </div>
 
@@ -188,14 +154,21 @@ export default function About({ onImageClick }) {
           <div>
             <div className="prose reveal">
               <p>
-                I'm an <b>Interdisciplinary Mathematics</b> student at PTNK - VNU-HCM High
-                School for the Gifted, but much of who I am was built{' '}
-                <b>outside the syllabus</b>. I've served as Head of Media for the Badminton
-                Club, led my class as Head Organiser of a school-wide charity concert,
-                coordinated and produced a first-place school short film project, and
-                spearheaded our <b>school’s official TikTok</b> as the manager of our media
-                team, among other key initiatives. I keep saying yes to things that let me
-                build, lead, and reach people.
+                I am a freshman in the <b>Honors Program in Mathematics and Computer Science</b>{' '}
+                at the University of Science, VNU-HCM, while I’m studying for the bachelor degree,
+                I'm still consistently building a deeper foundation in pure mathematics while
+                continuing to share math with others and bringing joy to this beautiful world.
+              </p>
+
+              <p>
+                Before that, I was an <b>Interdisciplinary Mathematics</b> student at PTNK -
+                VNU-HCM High School for the Gifted, though much of who I became was built{' '}
+                <b>outside the syllabus</b>. I served as Head of Media for the Badminton Club,
+                led my class as Head Organiser of a school-wide charity concert, coordinated and
+                produced a first-place school short film project, and spearheaded our{' '}
+                <b>school’s official TikTok</b> as the manager of our media team, among other key
+                initiatives. I always said yes to things that let me build, lead, and reach
+                people.
               </p>
 
               <p>
@@ -204,14 +177,6 @@ export default function About({ onImageClick }) {
                 turning them into videos people actually want to finish. Somewhere in the
                 mists of the comments, I became the internet math mentor I never meant to be.{' '}
                 <i>(The full story and the numbers live in the <b>“TikTok”</b> section.)</i>
-              </p>
-
-              <p>
-                It's all the same skill: making people <b>engage, fast</b>. That's why I'm
-                pursuing the <b>Bachelor of Professional Communication</b> via the{' '}
-                <b>Vice-Chancellor's Scholarship at RMIT</b>: I already have the ability to
-                feel what makes a message land <i>and stay</i> - now I want to learn the{' '}
-                <i>why</i>, and build it on purpose, for my community and for RMIT.
               </p>
             </div>
 

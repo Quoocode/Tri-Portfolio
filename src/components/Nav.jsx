@@ -13,7 +13,6 @@ export default function Nav() {
           <a href="#tiktok">TikTok</a>
           <a href="#community">Community</a>
           <a href="#rhythm">My Rhythm</a>
-          <a href="#why">Why RMIT</a>
         </div>
       </div>
     </nav>

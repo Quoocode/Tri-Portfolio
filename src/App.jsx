@@ -6,7 +6,6 @@ import Resume from './components/Resume';
 import Projects from './components/Projects';
 import CommunityInitiative from './components/CommunityInitiative';
 import Rhythm from './components/Rhythm';
-import WhyRMIT from './components/WhyRMIT';
 import MarqueeDivider from './components/MarqueeDivider';
 import Footer from './components/Footer';
 import LightboxOverlay from './components/LightboxOverlay';
@@ -154,8 +153,7 @@ export default function App() {
       'projects',
       'tiktok',
       'community',
-      'rhythm',
-      'why'
+      'rhythm'
     ];
 
     const links = document.querySelectorAll('.nav__links a');
@@ -276,7 +274,6 @@ export default function App() {
       <CommunityInitiative onImageClick={handleImageClick} />
       <MarqueeDivider />
       <Rhythm />
-      <WhyRMIT />
       <MarqueeDivider />
       <Footer />
 

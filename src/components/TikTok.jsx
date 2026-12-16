@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CountUp from './CountUp';
+import useTikTokStats from './useTikTokStats';
 import TikTokDataMap from './TikTokDataMap';
 
 const TIKTOK_ITEMS = [
@@ -55,6 +56,7 @@ const TIKTOK_ITEMS = [
 
 export default function TikTok() {
   const [showDataMap, setShowDataMap] = useState(false);
+  const live = useTikTokStats();
 
   const handleLinkClick = (url) => {
     if (!url) return;
@@ -111,12 +113,12 @@ export default function TikTok() {
               </div>
 
               <div className="tstat">
-                <CountUp target={18} suffix="K+" />
+                <CountUp {...live.followers} />
                 <span className="lbl">followers</span>
               </div>
 
               <div className="tstat">
-                <CountUp target={900} suffix="K+" />
+                <CountUp {...live.likes} />
                 <span className="lbl">likes</span>
               </div>
 
