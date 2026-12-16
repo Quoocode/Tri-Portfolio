@@ -4,8 +4,9 @@ import { createHmac, timingSafeEqual } from 'node:crypto';
 
 const TOKEN_URL = 'https://open.tiktokapis.com/v2/oauth/token/';
 const USER_URL = 'https://open.tiktokapis.com/v2/user/info/';
+const VIDEO_URL = 'https://open.tiktokapis.com/v2/video/list/';
 
-export const SCOPES = 'user.info.basic,user.info.profile,user.info.stats';
+export const SCOPES = 'user.info.basic,user.info.profile,user.info.stats,video.list';
 
 export function env(name) {
   const value = process.env[name];
@@ -91,4 +92,28 @@ export async function getUser(accessToken, fields) {
     throw new Error(`TikTok user info: ${body.error?.message || body.error?.code || res.status}`);
   }
   return body.data.user;
+}
+
+/* Sum of views over every public video (20 per page) */
+export async function getTotalViews(accessToken) {
+  let total = 0;
+  let cursor;
+  for (let page = 0; page < 100; page++) {
+    const res = await fetch(`${VIDEO_URL}?fields=view_count`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ max_count: 20, ...(cursor && { cursor }) })
+    });
+    const body = await res.json();
+    if (body.error?.code !== 'ok') {
+      throw new Error(`TikTok video list: ${body.error?.message || body.error?.code || res.status}`);
+    }
+    for (const video of body.data.videos) total += video.view_count || 0;
+    if (!body.data.has_more) return total;
+    cursor = body.data.cursor;
+  }
+  throw new Error('TikTok video list: too many pages'); // never report a partial total
 }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 // Shown until (or if) the live numbers cannot be loaded.
 const FALLBACK = {
+  views: { target: 13.5, suffix: 'M+' },
   followers: { target: 18, suffix: 'K+' },
   likes: { target: 900, suffix: 'K+' }
 };
@@ -22,7 +23,11 @@ export default function useTikTokStats() {
       .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
       .then((data) => {
         if (data.followers > 0 && data.likes > 0) {
-          setStats({ followers: short(data.followers), likes: short(data.likes) });
+          setStats({
+            views: data.views > 0 ? short(data.views) : FALLBACK.views,
+            followers: short(data.followers),
+            likes: short(data.likes)
+          });
         }
       })
       .catch(() => {});

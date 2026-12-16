@@ -108,7 +108,7 @@ export default function TikTok() {
           ) : (
             <div className="tiktok-stats" data-countgroup="true">
               <div className="tstat">
-                <CountUp target={13.5} suffix="M+" />
+                <CountUp {...live.views} />
                 <span className="lbl">video views</span>
               </div>
 
